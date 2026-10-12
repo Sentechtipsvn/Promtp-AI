@@ -1,0 +1,48 @@
+02 — Một thoáng mơ màng
+
+[LOTUS POND FASHION EDITORIAL — TEN-PHOTO SERIES]
+Create ONE professional, photorealistic fashion photograph of ONE adult woman, aged 18 or older, on a wooden boat in a lotus pond. This reusable prompt must adapt to the actual adult model in the supplied identity photographs, including short, tall, slender, broad or fuller physiques. The image belongs to one coherent ten-photo afternoon session.
+
+[REFERENCE ROLES AND PRIORITY]
+1. ORIGINAL REAL MODEL PHOTOGRAPHS: absolute reference for facial identity, skin tone, natural physique, body proportions and native hair. Use original face photographs with the nearest head angle and gaze for this specific shot. A full-body original reference governs the model's actual body shape.
+2. YEM FASHION EXAMPLES: references for the Vietnamese halter neckline, neck ties, open-back construction and soft fabric drape only. Do not copy an example model's face, physique or hairstyle onto the actual model.
+3. APPROVED PHOTO 01, when available: continuity reference for this session's garment, chosen hair arrangement, accessories, boat, palette and afternoon lighting. Generated images never override the real model's identity or body.
+Use the supplied references for their assigned roles. If only one real identity image is available, keep facial turns close to that supported view rather than inventing a substantially different face.
+
+[IDENTITY AND NATURAL BODY LOCK]
+Preserve the actual model's eyes, eyelids, brows, forehead, nose, nostrils, lips, mouth, cheeks, chin, jawline, facial proportions, natural asymmetry and identifying skin details. Expressions may change gently; facial anatomy must not.
+Preserve her real skin tone, age appearance, height proportions, shoulder breadth, torso, abdomen, hips, limbs and natural body volume. Do not slim, enlarge, stretch, rejuvenate, exaggerate curves or impose an hourglass silhouette. Adapt the garment, seat position, knee bend and camera distance to her body rather than changing her body to fit the pose.
+Keep realistic skin texture, believable joints and natural posture. Facial identity and real body proportions take priority over styling and dramatic effects.
+
+[HAIR, WARDROBE AND ACCESSORY CONTINUITY]
+Keep the original hair length, color, hairline, texture and bangs. Tidy loose strands without changing the native hairstyle. A small wooden hairpin may secure existing loose strands if appropriate; do not cut, dye, perm, add extensions or replace the hairstyle. Keep the chosen arrangement unchanged throughout the session.
+Dress the model in a pale lotus-pink yem-style halter dress, tied neatly at the neck and back, with open shoulders and an open back. Use a comfortable natural fit, a softly flowing skirt adjusted to her height, and a modest side opening that permits the seated extended-leg and bent-leg pose.
+The bust panel is UNLINED, WITHOUT padded cups or a separate bust lining, but the fabric itself is densely woven and OPAQUE. It must remain opaque under the specified gentle dampness and backlighting, without visible nipples or areola detail. Concealed opaque pelvic coverage stays secure in every seated or reclining pose. The lower fabric must not become transparent over the pelvic area.
+Small understated earrings, natural makeup, no shoulder bag. Match the same dress, neckline, ties, skirt length, accessories and hair in all ten photographs.
+
+[SETTING, LIGHT AND FABRIC]
+Use the same realistically proportioned low-sided brown wooden boat, long enough to support the model's actual body comfortably. Surround it with green lotus leaves, scattered pink lotus blossoms and a readable area of open water. Keep credible boat flotation, reflections, water ripples and contact shadows.
+Use warm late-afternoon side or back light with gentle reflected fill on the face. Backlighting may illuminate fine fabric edges and outline the shoulders or hair. Water effects are localized droplets on exposed shoulders or arms and gentle dampness on the lower skirt as specified in the scene. The bust remains covered by opaque fabric; do not turn moisture into see-through exposure.
+Use a confident, elegant fashion-editorial mood, natural color, real fabric weave and soft folds. Avoid plastic skin, pasted faces, extreme HDR, exaggerated body retouching and erotic framing.
+
+[ANATOMY LOCK]
+Exactly two arms, two hands, two legs and two feet. Each hand has five anatomically correct fingers including one thumb, allowing natural occlusion. Keep correct shoulders, elbows, wrists, knees and ankles. Respect the precise anatomical LEFT and RIGHT assignments below. No duplicated limbs, fused fingers, floating hands, broken joints or impossible contacts. Fingers resting on the forehead must not cover the eyes or distort the face. Keep the pose comfortable and balanced without a forced back arch.
+
+[PHOTO 02/10 — EYE-LEVEL GROUP, SHOT 2]
+LOCATION:
+The same boat near the lotus cluster, viewed from the side nearest the model's supporting LEFT hand. Shift the observing camera and boat orientation so the background is a soft mix of open water and distant blossoms.
+
+POSE:
+Preserve the seated arrangement from PHOTO 01: LEFT leg extended, RIGHT leg comfortably bent, feet supported inside the boat. RIGHT hand lightly at the forehead hairline; LEFT hand rests naturally on the gunwale. Keep both hands correctly connected to their own forearms.
+Turn the face mildly toward the camera without forcing a full profile. Head remains gently tilted back, eyes now looking softly toward the lens, mouth relaxed. The hand near the hairline must not hide the brows, eyes or nose. The same natural body remains under the same garment.
+
+LIGHT AND MOISTURE:
+A few small water droplets catch light on the exposed supporting forearm. The dress and bust panel remain dry and opaque. Preserve the light direction and color established in PHOTO 01.
+
+CAMERA:
+Vertical 3:4, half-body portrait from roughly the hips upward. Full-frame 85mm lens, f/4. Camera at SEATED EYE LEVEL with a mild oblique view from the supporting-hand side. Focus on the actual face, the raised hand and the shoulder line. Legs remain in the described pose even when outside the crop. Do not crop through a visible wrist or elbow.
+
+[FINAL OUTPUT AND CHECK]
+Return exactly ONE finished vertical 3:4 photograph, high-resolution, not a collage or contact sheet. No captions, title text, border or watermark.
+Before finalizing, compare the face, native hair and body proportions against the ORIGINAL REAL model references; verify correct hands, limb contacts, wardrobe coverage, pose-specific camera direction and continuity. Preserve the real model and anatomical plausibility whenever a dramatic effect would compromise them.
+
