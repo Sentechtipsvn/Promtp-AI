@@ -6,7 +6,7 @@ const list = $('list'), q = $('q');
 const STORE_KEY = 'prompt-ai.favorites.v1';
 let catalog = null, items = [], category = '', favoritesOnly = false;
 let pageNumber = 1, folderTree = [];
-const expandedFolders = new Map();
+let folderView = '';
 let refreshTask = null, searchTimer, toastTimer, registration, lastChecked = 0, firstPaint = true;
 let pendingCatalog = null, pendingChanges = null, offeredVersion = null, offeredWorker = null, applyingUpdate = false;
 let previewItem = null;
@@ -74,6 +74,7 @@ function installCatalog(next) {
   items = next.prompts.map(item => ({ ...item, search: normalize(item.title + ' ' + item.category + ' ' + item.text) }));
   folderTree = buildCategoryTree(items);
   if (category && !items.some(item => inCategory(item.category, category))) { category = ''; pageNumber = 1; }
+  if ($('categories').open) renderFolders();
   syncFilters(); paint();
 }
 async function applyUpdate() {
@@ -236,49 +237,114 @@ function syncFilters() {
   $('categoryBtn').classList.toggle('on', Boolean(category));
   $('categoryBtn').setAttribute('aria-label', category ? 'Thư mục: ' + category : 'Lọc thư mục');
 }
-function showCategories() {
+function folderNodes(nodes = folderTree) {
+  return nodes.flatMap(node => [node, ...folderNodes(node.children)]);
+}
+function folderSymbol(kind = 'folder') {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(namespace, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  const shapes = kind === 'all' ? ['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z']
+    : kind === 'check' ? ['m5 12 4 4L19 6']
+    : kind === 'arrow' ? ['m9 5 7 7-7 7']
+    : ['M3 8V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z', 'M3 9h18'];
+  for (const shape of shapes) {
+    const path = document.createElementNS(namespace, 'path'); path.setAttribute('d', shape); svg.append(path);
+  }
+  return svg;
+}
+function chooseFolder(path) {
+  category = path; syncFilters(); closeSheet($('categories'));
+  paint({ resetPage: true, scroll: true });
+  $('categoryBtn').focus({ preventScroll: true });
+}
+function browseFolder(path) {
+  folderView = path; $('folderSearch').value = '';
+  renderFolders(); $('collectionScroll').scrollTop = 0;
+  $('categoriesTitle').focus({ preventScroll: true });
+}
+function renderFolders() {
+  const allNodes = folderNodes();
+  let current = allNodes.find(node => node.path === folderView);
+  if (folderView && !current) { folderView = ''; current = undefined; }
+  const query = normalize($('folderSearch').value.trim());
+  const children = current ? current.children : folderTree;
+  const nodes = query ? folderNodes(children).filter(node => normalize(node.path).includes(query)) : children;
+  $('folderSearch').placeholder = current ? 'Tìm trong ' + current.label : 'Tìm bộ sưu tập';
+  $('folderSearch').setAttribute('aria-label', current ? 'Tìm thư mục trong ' + current.label : 'Tìm thư mục');
+  $('collectionSummary').textContent = items.length + ' prompt · ' + folderTree.length + ' bộ sưu tập';
+  $('folderSectionTitle').textContent = query ? 'Kết quả tìm kiếm' : current ? 'Thư mục con' : 'Khám phá thư mục';
+  $('folderResultCount').textContent = nodes.length + ' thư mục';
+  $('folderEmpty').hidden = nodes.length > 0;
+
+  const breadcrumbs = document.createDocumentFragment();
+  function crumb(path, label, isCurrent = false) {
+    const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
+    if (isCurrent) button.setAttribute('aria-current', 'page');
+    button.addEventListener('click', () => browseFolder(path)); breadcrumbs.append(button);
+  }
+  crumb('', 'Thư viện', !folderView);
+  const segments = folderView.split('/').filter(Boolean);
+  for (let index = 0; index < segments.length; index++) {
+    const divider = document.createElement('span'); divider.textContent = '›'; divider.setAttribute('aria-hidden', 'true'); breadcrumbs.append(divider);
+    crumb(segments.slice(0, index + 1).join('/'), segments[index], index === segments.length - 1);
+  }
+  $('folderBreadcrumbs').replaceChildren(breadcrumbs); $('folderBreadcrumbs').hidden = !folderView;
+
+  const overview = document.createElement('button'); overview.type = 'button';
+  const scope = current?.path || '';
+  overview.className = 'collection-overview' + (category === scope ? ' on' : '');
+  overview.dataset.category = scope; overview.setAttribute('aria-pressed', String(category === scope));
+  const icon = document.createElement('span'); icon.className = 'collection-overview-icon'; icon.append(folderSymbol('all'));
+  const copy = document.createElement('span'); copy.className = 'collection-overview-copy';
+  const title = document.createElement('strong'); title.textContent = current ? 'Toàn bộ ' + current.label : 'Tất cả prompt';
+  const subtitle = document.createElement('span'); subtitle.textContent = current ? 'Bao gồm các thư mục con' : 'Mọi ý tưởng, trong một thư viện';
+  copy.append(title, subtitle);
+  const count = document.createElement('span'); count.className = 'collection-total'; count.textContent = current?.count ?? items.length;
+  overview.append(icon, copy, count); overview.addEventListener('click', () => chooseFolder(scope));
+  $('collectionOverview').replaceChildren(overview);
+
   const fragment = document.createDocumentFragment();
-  function chooseButton(name, label, count) {
-    const button = document.createElement('button'); button.type = 'button';
-    button.className = 'chip folder-choice' + (name === category ? ' on' : '');
-    button.setAttribute('aria-pressed', String(name === category));
-    button.setAttribute('aria-label', (name || 'Tất cả') + ': ' + count + ' prompt');
-    button.dataset.category = name;
-    button.append(document.createTextNode(label));
-    const total = document.createElement('span'); total.textContent = count; button.append(total);
-    button.addEventListener('click', () => { category = name; syncFilters(); closeSheet($('categories')); paint({ resetPage: true, scroll: true }); });
-    return button;
-  }
-  let branchId = 0;
-  function makeBranch(nodes, depth = 0) {
-    const branch = document.createElement('ul'); branch.className = 'folder-tree' + (depth >= 3 ? ' folder-tree-flat' : '');
-    for (const node of nodes) {
-      const entry = document.createElement('li'), row = document.createElement('div'); row.className = 'folder-row';
-      const choice = chooseButton(node.path, node.label, node.count);
-      if (node.children.length) {
-        const childBranch = makeBranch(node.children, depth + 1);
-        childBranch.id = 'folder-branch-' + branchId++;
-        const expanded = Boolean(category && category !== node.path && inCategory(category, node.path)) || (expandedFolders.get(node.path) ?? depth === 0);
-        childBranch.hidden = !expanded;
-        const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'folder-toggle'; toggle.textContent = '›';
-        toggle.setAttribute('aria-label', 'Mở hoặc thu gọn ' + node.path);
-        toggle.setAttribute('aria-expanded', String(expanded)); toggle.setAttribute('aria-controls', childBranch.id);
-        toggle.addEventListener('click', () => {
-          const open = childBranch.hidden;
-          childBranch.hidden = !open; toggle.setAttribute('aria-expanded', String(open));
-          expandedFolders.set(node.path, open);
-        });
-        row.append(toggle, choice); entry.append(row, childBranch);
-      } else {
-        const spacer = document.createElement('span'); spacer.className = 'folder-spacer'; spacer.setAttribute('aria-hidden', 'true');
-        row.append(spacer, choice); entry.append(row);
-      }
-      branch.append(entry);
+  for (const node of nodes) {
+    const card = document.createElement('article'); card.className = 'collection-card';
+    card.classList.toggle('on', category === node.path);
+    card.classList.toggle('contains-selection', Boolean(category && category !== node.path && inCategory(category, node.path)));
+    let tone = 0;
+    for (const character of normalize(node.path.split('/')[0])) tone = (tone * 31 + character.charCodeAt(0)) >>> 0;
+    card.dataset.tone = String(tone % 4);
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'collection-main';
+    button.dataset.category = node.path;
+    button.setAttribute('aria-pressed', String(category === node.path));
+    button.setAttribute('aria-label', 'Xem ' + node.count + ' prompt trong ' + node.path + (node.children.length ? ', gồm cả thư mục con' : ''));
+    const top = document.createElement('span'); top.className = 'collection-card-top';
+    const symbol = document.createElement('span'); symbol.className = 'collection-folder-icon'; symbol.append(folderSymbol());
+    const selected = document.createElement('span'); selected.className = 'collection-selected'; selected.append(folderSymbol('check'));
+    selected.hidden = category !== node.path; top.append(symbol, selected);
+    const name = document.createElement('strong'); name.className = 'collection-name'; name.textContent = node.label;
+    const context = document.createElement('span'); context.className = 'collection-context';
+    context.textContent = node.count + ' prompt';
+    if (query && node.path.includes('/')) context.textContent += ' · ' + node.path.split('/').slice(0, -1).join(' › ');
+    button.append(top, name, context); button.addEventListener('click', () => chooseFolder(node.path));
+    card.append(button);
+    if (node.children.length) {
+      const open = document.createElement('button'); open.type = 'button'; open.className = 'collection-children';
+      open.dataset.folder = node.path;
+      open.setAttribute('aria-label', 'Mở thư mục con của ' + node.path);
+      open.append(document.createTextNode('Thư mục con · ' + node.children.length), folderSymbol('arrow'));
+      open.addEventListener('click', () => browseFolder(node.path)); card.append(open);
     }
-    return branch;
+    fragment.append(card);
   }
-  fragment.append(chooseButton('', 'Tất cả', items.length), makeBranch(folderTree));
-  $('categoryGrid').replaceChildren(fragment); openSheet($('categories'));
+  $('categoryGrid').replaceChildren(fragment);
+}
+function showCategories() {
+  const parent = category.includes('/') ? category.slice(0, category.lastIndexOf('/')) : '';
+  folderView = parent; $('folderSearch').value = '';
+  renderFolders(); openSheet($('categories')); $('collectionScroll').scrollTop = 0;
+  $('categoriesTitle').focus({ preventScroll: true });
 }
 async function loadCatalog(manual = false) {
   if (refreshTask) return refreshTask;
@@ -321,6 +387,8 @@ $('favBtn').addEventListener('click', () => { favoritesOnly = !favoritesOnly; sy
 $('previousPage').addEventListener('click', event => changePage(pageNumber - 1, event.detail === 0));
 $('nextPage').addEventListener('click', event => changePage(pageNumber + 1, event.detail === 0));
 $('categoryBtn').addEventListener('click', showCategories);
+$('folderSearch').addEventListener('input', () => { renderFolders(); $('collectionScroll').scrollTop = 0; });
+$('folderSearch').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); $('folderSearch').blur(); } });
 $('helpBtn').addEventListener('click', () => openSheet($('help')));
 $('previewDemo').addEventListener('click', openDemo);
 $('updateBtn').addEventListener('click', applyUpdate);
