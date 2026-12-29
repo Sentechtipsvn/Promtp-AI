@@ -1,0 +1,2 @@
+/composition=sym
+Bố cục đối xứng.

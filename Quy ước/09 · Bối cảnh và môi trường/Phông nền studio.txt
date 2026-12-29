@@ -1,0 +1,2 @@
+/bg=studio
+Phông nền studio.

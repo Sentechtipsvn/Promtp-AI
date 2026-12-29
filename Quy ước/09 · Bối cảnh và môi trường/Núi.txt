@@ -1,0 +1,2 @@
+/bg=mountain
+Núi.

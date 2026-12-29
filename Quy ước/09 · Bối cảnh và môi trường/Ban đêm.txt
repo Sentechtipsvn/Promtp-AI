@@ -1,0 +1,2 @@
+/time=night
+Ban đêm.

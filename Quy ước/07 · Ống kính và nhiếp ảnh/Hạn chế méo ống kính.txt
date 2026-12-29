@@ -1,0 +1,2 @@
+/distortion=none
+Hạn chế méo ống kính.

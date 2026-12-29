@@ -1,0 +1,2 @@
+/light=window
+Ánh sáng cửa sổ.

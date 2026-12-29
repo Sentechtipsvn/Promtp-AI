@@ -1,0 +1,2 @@
+/light=natural
+Ánh sáng tự nhiên.

@@ -1,0 +1,2 @@
+/light=cinematic
+Ánh sáng điện ảnh.

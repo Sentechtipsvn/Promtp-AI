@@ -1,0 +1,2 @@
+/time=noon
+Buổi trưa.

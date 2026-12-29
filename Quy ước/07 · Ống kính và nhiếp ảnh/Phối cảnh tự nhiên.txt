@@ -1,0 +1,2 @@
+/perspective=natural
+Phối cảnh tự nhiên.

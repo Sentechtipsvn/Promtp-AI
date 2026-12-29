@@ -1,0 +1,2 @@
+/composition=thirds
+Quy tắc một phần ba.

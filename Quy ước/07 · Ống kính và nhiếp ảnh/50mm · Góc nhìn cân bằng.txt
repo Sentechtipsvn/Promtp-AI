@@ -1,0 +1,2 @@
+/lens=50mm
+Góc nhìn cân bằng (50mm).

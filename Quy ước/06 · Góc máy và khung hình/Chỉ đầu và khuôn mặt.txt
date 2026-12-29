@@ -1,0 +1,2 @@
+/frame=headshot
+Chỉ đầu và khuôn mặt.

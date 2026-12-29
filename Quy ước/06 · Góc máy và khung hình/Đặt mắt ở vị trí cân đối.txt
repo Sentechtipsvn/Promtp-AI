@@ -1,0 +1,2 @@
+/eyelevel=natural
+Đặt mắt ở vị trí cân đối.

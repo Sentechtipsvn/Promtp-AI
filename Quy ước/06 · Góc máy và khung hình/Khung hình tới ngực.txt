@@ -1,0 +1,2 @@
+/frame=chest
+Khung hình tới ngực.

@@ -1,0 +1,2 @@
+/angle=high
+Góc máy cao.

@@ -1,0 +1,2 @@
+/light=rim
+Viền sáng quanh nhân vật.

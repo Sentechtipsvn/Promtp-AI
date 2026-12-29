@@ -1,0 +1,2 @@
+/focus=face
+Lấy nét vào khuôn mặt.

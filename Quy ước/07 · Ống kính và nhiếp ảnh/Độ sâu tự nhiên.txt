@@ -1,0 +1,2 @@
+/dof=natural
+Độ sâu tự nhiên.

@@ -1,0 +1,2 @@
+/bg=park
+Công viên.

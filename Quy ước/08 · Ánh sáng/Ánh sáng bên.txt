@@ -1,0 +1,2 @@
+/light=sidelight
+Ánh sáng bên.

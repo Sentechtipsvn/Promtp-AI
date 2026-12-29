@@ -1,0 +1,2 @@
+/angle=topdown
+Góc nhìn từ trên xuống.

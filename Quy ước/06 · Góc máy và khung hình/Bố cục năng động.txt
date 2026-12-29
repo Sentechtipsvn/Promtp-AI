@@ -1,0 +1,2 @@
+/composition=dynamic
+Bố cục năng động.

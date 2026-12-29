@@ -1,0 +1,2 @@
+/weather=fog
+Có sương mù.

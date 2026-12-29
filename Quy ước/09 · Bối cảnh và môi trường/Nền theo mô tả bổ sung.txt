@@ -1,0 +1,2 @@
+/bg=custom
+Nền theo mô tả bổ sung.

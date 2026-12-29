@@ -1,0 +1,2 @@
+/light=studio
+Ánh sáng studio.

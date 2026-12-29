@@ -1,0 +1,2 @@
+/bg=transparent
+Nền trong suốt nếu hỗ trợ.

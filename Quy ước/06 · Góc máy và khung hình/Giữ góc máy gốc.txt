@@ -1,0 +1,2 @@
+/angle=original
+Giữ góc máy gốc.

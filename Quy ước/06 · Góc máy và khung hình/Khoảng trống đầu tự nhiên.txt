@@ -1,0 +1,2 @@
+/headroom=natural
+Khoảng trống đầu tự nhiên.

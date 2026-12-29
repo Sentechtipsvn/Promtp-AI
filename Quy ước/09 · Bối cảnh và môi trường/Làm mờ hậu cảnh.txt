@@ -1,0 +1,2 @@
+/bg=blur
+Làm mờ hậu cảnh.

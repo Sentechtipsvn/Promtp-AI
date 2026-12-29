@@ -1,0 +1,2 @@
+/light=backlight
+Ánh sáng ngược.

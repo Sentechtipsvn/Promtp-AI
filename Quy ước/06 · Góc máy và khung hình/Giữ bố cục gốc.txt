@@ -1,0 +1,2 @@
+/composition=original
+Giữ bố cục gốc.

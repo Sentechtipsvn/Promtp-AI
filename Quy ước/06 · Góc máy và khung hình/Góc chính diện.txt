@@ -1,0 +1,2 @@
+/angle=front
+Góc chính diện.

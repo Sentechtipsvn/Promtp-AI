@@ -1,0 +1,2 @@
+/light=original
+Giữ ánh sáng ảnh gốc.
