@@ -33,6 +33,12 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 8h18"/></svg>
       </button>
     </div>
+    <section id="ruleHub" hidden aria-label="Quy ước">
+      <div class="row"><button class="x" id="backPrompts">‹ Prompt</button><button class="x" id="allRules">Bộ dùng ngay</button></div>
+      <button id="bodyOpen" aria-haspopup="dialog"><strong>Khóa hình thể mẫu ›</strong><span>Chiều cao, cân nặng, ngực, eo, mông và tùy chỉnh</span></button>
+      <select id="ruleGroup" aria-label="Chọn bộ hoặc tra khóa lẻ"></select>
+      <p>Chạm tiêu đề để sao chép và gửi sang Prompt AI. Bấm ≡ để chỉnh hoặc chỉ sao chép.</p>
+    </section>
     <div class="summary">
       <p id="summary" role="status">Đang mở kho prompt…</p>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Kiểm tra prompt mới">
@@ -88,6 +94,33 @@
       </div>
     </div>
   </dialog>
+  <dialog class="sheet" id="ruleEdit" aria-labelledby="ruleTitle">
+    <div class="panel rule-panel">
+      <div class="row"><h2 id="ruleTitle"></h2><button class="x" data-close>Xong</button></div>
+      <p>Chỉnh nội dung cho lần gửi này. Bản gốc vẫn được giữ.</p>
+      <textarea id="ruleText" rows="9" aria-label="Nội dung gửi" spellcheck="false"></textarea>
+      <div class="rule-buttons"><button class="x" id="ruleCopy">Sao chép</button><a class="go" id="ruleRun">Chép và gửi ↗</a></div>
+      <p role="status" id="ruleFeedback"></p>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="bodySheet" aria-labelledby="bodyTitle">
+    <form id="bodyForm" class="panel rule-panel" autocomplete="off">
+      <div class="row"><h2 id="bodyTitle">Khóa hình thể mẫu</h2><button type="button" class="x" data-close>Xong</button></div>
+      <p>Điền số đo cần giữ. Ô trống sẽ theo ảnh mẫu. Kết quả có thể khác số đo mục tiêu.</p>
+      <div class="sizes">
+        <label>Cao (cm)<input data-size inputmode="decimal" maxlength="6"></label>
+        <label>Nặng (kg)<input data-size inputmode="decimal" maxlength="6"></label>
+        <label>Ngực (cm)<input data-size inputmode="decimal" maxlength="6"></label>
+        <label>Eo (cm)<input data-size inputmode="decimal" maxlength="6"></label>
+        <label>Mông (cm)<input data-size inputmode="decimal" maxlength="6"></label>
+      </div>
+      <div class="rule-buttons"><button type="button" class="x" id="bodySave">Lưu số đo trên máy</button><button type="button" class="x" id="bodyClear">Xóa mẫu</button></div>
+      <label>Tùy chỉnh cho lần này<textarea id="bodyNote" rows="3" placeholder="Trang phục, tư thế, cảnh, ánh sáng, tỷ lệ ảnh…"></textarea></label>
+      <details><summary>Xem nội dung gửi</summary><p id="bodyResult"></p></details>
+      <p id="bodyFeedback" role="status"></p>
+      <div class="rule-buttons"><button type="button" class="x" id="bodyCopy">Sao chép</button><a class="go" id="bodyRun">Chép và gửi ↗</a></div>
+    </form>
+  </dialog>
   <dialog class="sheet" id="preview" aria-labelledby="previewTitle">
     <div class="panel preview-panel">
       <div class="row"><h2 id="previewTitle"></h2><button class="x" type="button" data-close>Xong</button></div>
@@ -110,6 +143,7 @@
       <div class="row"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><button class="x" type="button" data-close>Xong</button></div>
       <h2 id="helpTitle">Prompt AI</h2>
       <ol class="steps"><li>Tạo phím tắt có tên <strong>Prompt AI</strong>.</li><li>Dùng biến <strong>Đầu vào phím tắt</strong> để nhận toàn bộ văn bản prompt.</li><li>Chạm một prompt trong danh sách để gửi và chạy phím tắt.</li></ol>
+      <p class="steps">Trong Bộ sưu tập, mở Quy ước để dùng bộ khóa, tra cứu khóa lẻ hoặc nhập số đo mẫu. Chỉ lưu số đo trên máy cá nhân. Khi gửi, nội dung đi vào bảng nhớ tạm và Phím tắt.</p>
       <p class="steps">Sếp có thể nối thêm bước chọn ảnh, nhập yêu cầu, dịch hoặc gọi API ngay trong phím tắt.</p>
       <a class="go" href="./Prompt-AI.mobileconfig" download>Cài webclip bằng cấu hình</a>
       <p class="steps install-note">Hoặc mở trang bằng Safari → Chia sẻ → Thêm vào Màn hình chính.</p>

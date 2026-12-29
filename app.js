@@ -16,6 +16,119 @@ try {
   if (Array.isArray(saved)) favorites = new Set(saved.filter(value => typeof value === 'string'));
 } catch { /* Thiết bị vẫn sử dụng được khi không cho lưu tùy chọn. */ }
 
+const RULES = 'Quy ước';
+const PROFILE_KEY = 'prompt-ai.body.v1';
+const isRule = item => inCategory(item.category, RULES);
+const taskTitles = [
+  'Lấy tư thế, biểu cảm, góc máy, nền và trang phục ảnh 1 cho ảnh 2',
+  'Lấy trang điểm và ánh sáng ảnh 1 cho ảnh 2',
+  'Mở rộng ảnh tới eo, giữ nguyên vùng gốc',
+  'Chỉ thay nền theo mô tả, giữ nguyên nhân vật',
+  'Tạo chân dung chân thực 3:4 với ánh sáng mềm',
+  'Phục hồi màu và độ nét ảnh cũ, giữ khuôn mặt',
+  'Chỉ lấy trang phục và phụ kiện ảnh 1 cho ảnh 2',
+  'Chỉ lấy biểu cảm ảnh 1 cho ảnh 2',
+  'Tạo chân dung điện ảnh 9:16, khung tới eo',
+  'Chỉ sửa bàn tay bị lỗi ở vùng chỉ định'
+];
+function prepareItem(item) {
+  if (item.category === RULES + '/Mẫu sử dụng nhanh') {
+    const number = Number(item.title.match(/^\d+/)?.[0]);
+    const title = taskTitles[number - 1];
+    if (title) return indexed({ ...item, title, originalTitle: item.title });
+  }
+  return indexed(item);
+}
+const indexed = item => ({ ...item, search: normalize([item.title, item.originalTitle || '', item.category, item.text].join(' ')) });
+let recipes = [], promptCount = 0;
+const measurements = ['Chiều cao', 'Cân nặng', 'Ngực', 'Eo', 'Mông'];
+function buildRecipes() {
+  const lock = 'Giữ đúng nhận diện, khuôn mặt, tóc, vóc dáng, màu da, tuổi và tỷ lệ cơ thể của nhân vật chính. Giữ kết cấu da tự nhiên và giải phẫu hợp lý, mỗi tay có năm ngón theo đúng phối cảnh. Không tráo mặt, làm đẹp quá mức, đổi dáng, đổi tóc, làm biến dạng hay nhân đôi bộ phận. Chỉ chỉnh phần được yêu cầu và giữ nhân vật nhất quán.';
+  const transfer = '/transfer /ref1=source /ref2=subject /senlock ';
+  const sets = [
+    ['lock', 'Giữ nguyên mặt, tóc và vóc dáng khi chỉnh ảnh', '/edit /senlock', lock],
+    ['dress', 'Lấy trang phục và tư thế ảnh 1 cho người ảnh 2', transfer + '/outfit=1>2 /pose=1>2 /angle=original', 'Chỉ lấy trang phục và tư thế từ ảnh 1. Giữ nhân vật, góc máy và nền của ảnh 2. ' + lock],
+    ['scene', 'Đưa người ảnh 2 vào bối cảnh ảnh 1', transfer + '/background=1>2 /shadow=consistent', 'Dùng nền ảnh 1, giữ nguyên nhân vật, trang phục và tư thế ảnh 2. Khớp ánh sáng, bóng đổ và điểm tiếp xúc. ' + lock],
+    ['portrait', 'Tạo chân dung dọc 9:16 với ánh sáng cửa sổ', '/new /style=photoreal /frame=portrait /lens=85mm /light=window /ratio=9:16', 'Tạo chân dung chân thực theo mô tả, khung dọc 9:16, tiêu cự 85 mm, ánh sáng cửa sổ dịu. Giữ da tự nhiên và lấy nét vào mắt.'],
+    ['series', 'Giữ cùng nhân vật qua nhiều cảnh', '/senlock /consistency', 'Dùng cùng một ảnh gốc làm chuẩn cho mọi cảnh. Chỉ đổi tư thế, trang phục, góc máy và bối cảnh theo kịch bản từng cảnh. ' + lock],
+    ['style', 'Lấy màu và ánh sáng ảnh 1 cho ảnh 2', transfer + '/color=1>2 /lighting=1>2', 'Chỉ lấy bảng màu và ánh sáng từ ảnh 1, giữ bố cục và nội dung ảnh 2. ' + lock],
+    ['full', 'Mở rộng ảnh đến toàn thân, giữ góc chụp', '/edit /expand=full /keepcamera /keeporiginalarea /senlock', 'Mở rộng khung đến bàn chân, nối tiếp trang phục và nền theo ánh sáng gốc. Không sửa vùng ảnh ban đầu. ' + lock],
+    ['fix', 'Sửa lỗi tay chân và bóng đổ, giữ nguyên cảnh', '/edit /fixanatomy /fixhands /fixfingers /fixshadow /onlyrequested', 'Chỉ sửa các lỗi nhìn thấy ở khớp, tay chân, ngón và bóng đổ. Giữ nguyên mặt, dáng, trang phục, bố cục và các vùng còn lại.']
+  ];
+  return sets.map(([id, title, codes, description]) => indexed({
+    id: 'rules:' + id, category: RULES + '/Dùng ngay', title, text: codes + '\n' + description
+  }));
+}
+function copyRule(text, feedback) {
+  const done = () => feedback('Đã sao chép');
+  const fail = () => feedback('Chưa sao chép được. Mở ≡ và chọn văn bản để sao chép.');
+  try { navigator.clipboard.writeText(text).then(done, fail); } catch { fail(); }
+}
+function bindRuleLink(link) {
+  // Giữ liên kết trực tiếp để iOS nhận cử chỉ chạm kể cả khi từ chối clipboard.
+  link.addEventListener('click', () => copyRule(link.sharedText, toast));
+}
+function setRuleLink(link, text) {
+  link.sharedText = text;
+  if (text) link.href = shortcutURL(text);
+  else link.removeAttribute('href');
+}
+function openRule(item) {
+  $('ruleTitle').textContent = item.title;
+  $('ruleText').value = item.text;
+  $('ruleText').scrollTop = 0;
+  $('ruleFeedback').textContent = '';
+  refreshRuleText();
+  openSheet($('ruleEdit'));
+}
+function refreshRuleText() {
+  const text = $('ruleText').value;
+  setRuleLink($('ruleRun'), text.trim() ? text : '');
+  $('ruleCopy').disabled = !text.trim();
+}
+$('ruleText').oninput = refreshRuleText;
+$('ruleCopy').onclick = () => copyRule($('ruleText').value, msg => $('ruleFeedback').textContent = msg);
+bindRuleLink($('ruleRun'));
+const fields = [...$('bodyForm').querySelectorAll('input[data-size]')];
+function sizes() { return fields.map(el => el.value.trim().replace(',', '.')); }
+function refreshBody() {
+  const values = sizes();
+  const invalid = values.some(v => v && (!/^\d{1,3}(\.\d{1,2})?$/.test(v) || Number(v) <= 0));
+  const data = values.map((v,i) => v ? measurements[i] + ' ' + v.replace('.', ',') + (i === 1 ? ' kg' : ' cm') : '').filter(Boolean);
+  const lock = data.length ? 'Giữ hình thể theo các số đo mục tiêu sau. ' + data.join(', ') + '. Các số đo còn trống giữ theo mẫu, không suy đoán.' : 'Giữ nguyên vóc dáng và tỷ lệ cơ thể theo ảnh mẫu, không tự thêm số đo.';
+  const text = ['/proportionlock /anatomy=natural', lock, 'Giữ nguyên nhận diện nếu có ảnh tham chiếu. Chỉ thay đổi chi tiết được yêu cầu.', $('bodyNote').value.trim()].filter(Boolean).join('\n');
+  if (invalid) $('bodyResult').parentElement.open = true;
+  $('bodyResult').textContent = invalid ? 'Nhập số dương, tối đa 3 chữ số và 2 số thập phân.' : text;
+  setRuleLink($('bodyRun'), invalid ? '' : text);
+  $('bodyCopy').disabled = $('bodySave').disabled = invalid;
+  $('bodyFeedback').textContent = '';
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(PROFILE_KEY));
+  if (Array.isArray(saved)) fields.forEach((el,i) => el.value = saved[i] || '');
+} catch { /* Vẫn cho nhập khi trình duyệt chặn lưu trữ. */ }
+$('bodyForm').oninput = refreshBody;
+$('bodyForm').onsubmit = e => e.preventDefault();
+$('bodyOpen').onclick = () => { refreshBody(); openSheet($('bodySheet')); };
+$('bodySave').onclick = () => {
+  try { localStorage.setItem(PROFILE_KEY, JSON.stringify(sizes())); $('bodyFeedback').textContent = 'Đã lưu số đo trên thiết bị này.'; }
+  catch { $('bodyFeedback').textContent = 'Trình duyệt không cho lưu. Vẫn có thể gửi ngay.'; }
+};
+$('bodyClear').onclick = () => {
+  $('bodyForm').reset();
+  $('bodyNote').value = '';
+  $('bodyResult').parentElement.open = false;
+  fields.forEach(el => el.value = '');
+  refreshBody();
+  try { localStorage.removeItem(PROFILE_KEY); $('bodyFeedback').textContent = 'Đã xóa số đo đã lưu.'; }
+  catch { $('bodyFeedback').textContent = 'Không thể xóa dữ liệu đã lưu.'; }
+};
+$('bodyCopy').onclick = () => copyRule($('bodyRun').sharedText, msg => $('bodyFeedback').textContent = msg);
+bindRuleLink($('bodyRun'));
+$('backPrompts').onclick = () => chooseFolder('');
+$('allRules').onclick = () => chooseFolder(RULES);
+$('ruleGroup').onchange = e => chooseFolder(e.target.value);
+
 function toast(message) {
   clearTimeout(toastTimer);
   $('toast').textContent = message;
@@ -71,11 +184,14 @@ function showUpdateNotice(force = false) {
 }
 function installCatalog(next) {
   catalog = next;
-  items = next.prompts.map(item => ({ ...item, search: normalize(item.title + ' ' + item.category + ' ' + item.text) }));
-  // Giữ nguyên thứ tự trong từng nhóm và không thay đổi danh mục đã lưu.
-  const isRule = item => inCategory(item.category, 'Quy ước');
-  items = [...items.filter(isRule), ...items.filter(item => !isRule(item))];
+  items = next.prompts.map(prepareItem);
   folderTree = buildCategoryTree(items);
+  promptCount = items.filter(item => !isRule(item)).length;
+  recipes = buildRecipes();
+  const root = folderTree.find(node => node.path === RULES);
+  const groups = folderNodes(root?.children || []);
+  const options = groups.filter(node => !/^\d+/.test(node.label)).concat(groups.filter(node => /^\d+/.test(node.label))).map(node => new Option(node.label + ' · ' + node.count, node.path));
+  $('ruleGroup').replaceChildren(new Option('Bộ dùng ngay · Chọn nhóm khác', RULES), ...options);
   if (category && !items.some(item => inCategory(item.category, category))) { category = ''; pageNumber = 1; }
   if ($('categories').open) renderFolders();
   syncFilters(); paint();
@@ -157,11 +273,19 @@ function makeCard(item, index) {
   link.className = 'prompt-link';
   // URL được chuẩn bị trước để iOS nhận thao tác chạm trực tiếp, không chờ fetch/clipboard.
   link.href = shortcutURL(item.text);
-  link.setAttribute('aria-label', 'Chạy ' + item.title + ' bằng Prompt AI');
+  if (isRule(item)) {
+    link.sharedText = item.text;
+    bindRuleLink(link);
+  }
+  link.setAttribute('aria-label', (isRule(item) ? 'Sao chép và gửi ' : 'Chạy ') + item.title + ' bằng Prompt AI');
   const title = document.createElement('span');
   title.className = 'name'; title.textContent = item.title;
   const excerpt = document.createElement('p');
   excerpt.className = 'excerpt'; excerpt.textContent = item.text.replace(/\s+/g, ' ').trim();
+  if (isRule(item)) {
+    const lines = item.text.split('\n');
+    excerpt.textContent = lines.find(line => line && !line.startsWith('/') && !line.includes('[Nhập')) || lines[0];
+  }
   link.append(title, excerpt);
   const actions = document.createElement('div'); actions.className = 'acts';
   const pin = document.createElement('button');
@@ -172,7 +296,7 @@ function makeCard(item, index) {
   const preview = document.createElement('button');
   preview.type = 'button'; preview.className = 'sc'; preview.textContent = '≡';
   preview.setAttribute('aria-label', 'Xem toàn văn ' + item.title);
-  preview.addEventListener('click', () => openPreview(item));
+  preview.addEventListener('click', () => isRule(item) ? openRule(item) : openPreview(item));
   actions.append(pin, preview); card.append(link, actions);
   return card;
 }
@@ -180,7 +304,16 @@ function paint({ resetPage = false, scroll = false } = {}) {
   if (!catalog) return;
   if (resetPage) pageNumber = 1;
   const query = normalize(q.value.trim());
-  const visible = items.filter(item => matches(item, query, category, favoritesOnly, favorites));
+  const rules = inCategory(category, RULES);
+  $('ruleHub').hidden = !rules;
+  q.placeholder = rules ? 'Tìm bộ khóa hoặc mã lệnh' : 'Tìm tên hoặc nội dung prompt';
+  q.setAttribute('aria-label', q.placeholder);
+  if (rules) $('ruleGroup').value = category;
+  const pool = rules ? [...recipes, ...items.filter(isRule)] : items.filter(item => !isRule(item));
+  const visible = pool.filter(item => {
+    if (category === RULES && !query && !favoritesOnly && /^Quy ước\/\d+/.test(item.category)) return false;
+    return matches(item, query, category, favoritesOnly, favorites);
+  });
   const page = paginate(visible, pageNumber);
   pageNumber = page.page;
   const fragment = document.createDocumentFragment();
@@ -188,7 +321,7 @@ function paint({ resetPage = false, scroll = false } = {}) {
   for (const [index, item] of page.items.entries()) {
     if (group !== item.category) {
       group = item.category;
-      const heading = document.createElement('h2'); heading.className = 'sec'; heading.textContent = group;
+      const heading = document.createElement('h2'); heading.className = 'sec'; heading.textContent = rules ? group.slice(RULES.length + 1) || RULES : group;
       fragment.append(heading);
     }
     fragment.append(makeCard(item, index));
@@ -197,15 +330,15 @@ function paint({ resetPage = false, scroll = false } = {}) {
     const empty = document.createElement('div'); empty.className = 'empty';
     empty.textContent = !items.length ? 'Chưa có prompt. Thêm tệp .txt vào repo để bắt đầu.' : favoritesOnly ? 'Chưa có prompt yêu thích phù hợp.' : 'Không tìm thấy prompt phù hợp.';
     if (items.length && (category || query || favoritesOnly)) {
-      const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'x'; reset.textContent = 'Hiện tất cả';
-      reset.addEventListener('click', () => { category = ''; favoritesOnly = false; q.value = ''; syncFilters(); paint({ resetPage: true, scroll: true }); });
+      const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'x'; reset.textContent = rules ? 'Về bộ dùng ngay' : 'Hiện tất cả';
+      reset.addEventListener('click', () => { category = rules ? RULES : ''; favoritesOnly = false; q.value = ''; syncFilters(); paint({ resetPage: true, scroll: true }); });
       empty.append(document.createElement('br'), reset);
     }
     fragment.append(empty);
   }
   list.replaceChildren(fragment); list.setAttribute('aria-busy', 'false');
   list.classList.toggle('initial', firstPaint); firstPaint = false;
-  $('summary').textContent = visible.length + ' prompt' + (category ? ' · ' + category : '') + (favoritesOnly ? ' · Yêu thích' : '') + (page.pages > 1 ? ' · Trang ' + page.page + '/' + page.pages : '');
+  $('summary').textContent = visible.length + (rules ? ' mục' : ' prompt') + (category ? ' · ' + category : '') + (favoritesOnly ? ' · Yêu thích' : '') + (page.pages > 1 ? ' · Trang ' + page.page + '/' + page.pages : '');
   renderPagination(page);
   if (scroll) window.scrollTo({ top: 0, behavior: 'auto' });
 }
@@ -260,9 +393,13 @@ function folderSymbol(kind = 'folder') {
   return svg;
 }
 function chooseFolder(path) {
-  category = path; syncFilters(); closeSheet($('categories'));
+  if (inCategory(category, RULES) !== inCategory(path, RULES) || inCategory(path, RULES)) {
+    q.value = ''; favoritesOnly = false;
+  }
+  category = path; syncFilters();
+  if ($('categories').open) closeSheet($('categories'));
   paint({ resetPage: true, scroll: true });
-  $('categoryBtn').focus({ preventScroll: true });
+  if (!inCategory(path, RULES)) $('categoryBtn').focus({ preventScroll: true });
 }
 function browseFolder(path) {
   folderView = path; $('folderSearch').value = '';
@@ -278,7 +415,7 @@ function renderFolders() {
   const nodes = query ? folderNodes(children).filter(node => normalize(node.path).includes(query)) : children;
   $('folderSearch').placeholder = current ? 'Tìm trong ' + current.label : 'Tìm bộ sưu tập';
   $('folderSearch').setAttribute('aria-label', current ? 'Tìm thư mục trong ' + current.label : 'Tìm thư mục');
-  $('collectionSummary').textContent = items.length + ' prompt · ' + folderTree.length + ' bộ sưu tập';
+  $('collectionSummary').textContent = promptCount + ' prompt · ' + folderTree.length + ' bộ sưu tập';
   $('folderSectionTitle').textContent = query ? 'Kết quả tìm kiếm' : current ? 'Thư mục con' : 'Khám phá thư mục';
   $('folderResultCount').textContent = nodes.length + ' thư mục';
   $('folderEmpty').hidden = nodes.length > 0;
@@ -303,10 +440,10 @@ function renderFolders() {
   overview.dataset.category = scope; overview.setAttribute('aria-pressed', String(category === scope));
   const icon = document.createElement('span'); icon.className = 'collection-overview-icon'; icon.append(folderSymbol('all'));
   const copy = document.createElement('span'); copy.className = 'collection-overview-copy';
-  const title = document.createElement('strong'); title.textContent = current ? 'Toàn bộ ' + current.label : 'Tất cả prompt';
-  const subtitle = document.createElement('span'); subtitle.textContent = current ? 'Bao gồm các thư mục con' : 'Mọi ý tưởng, trong một thư viện';
+  const title = document.createElement('strong'); title.textContent = scope === RULES ? 'Bộ dùng ngay' : current ? 'Toàn bộ ' + current.label : 'Tất cả prompt';
+  const subtitle = document.createElement('span'); subtitle.textContent = scope === RULES ? 'Chọn theo việc cần làm' : current ? 'Bao gồm các thư mục con' : 'Không gồm quy ước';
   copy.append(title, subtitle);
-  const count = document.createElement('span'); count.className = 'collection-total'; count.textContent = current?.count ?? items.length;
+  const count = document.createElement('span'); count.className = 'collection-total'; count.textContent = scope === RULES ? '↗' : current?.count ?? promptCount;
   overview.append(icon, copy, count); overview.addEventListener('click', () => chooseFolder(scope));
   $('collectionOverview').replaceChildren(overview);
 
@@ -321,14 +458,14 @@ function renderFolders() {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'collection-main';
     button.dataset.category = node.path;
     button.setAttribute('aria-pressed', String(category === node.path));
-    button.setAttribute('aria-label', 'Xem ' + node.count + ' prompt trong ' + node.path + (node.children.length ? ', gồm cả thư mục con' : ''));
+    button.setAttribute('aria-label',  'Mở ' + node.path + (node.children.length ? ', gồm cả thư mục con' : ''));
     const top = document.createElement('span'); top.className = 'collection-card-top';
     const symbol = document.createElement('span'); symbol.className = 'collection-folder-icon'; symbol.append(folderSymbol());
     const selected = document.createElement('span'); selected.className = 'collection-selected'; selected.append(folderSymbol('check'));
     selected.hidden = category !== node.path; top.append(symbol, selected);
     const name = document.createElement('strong'); name.className = 'collection-name'; name.textContent = node.label;
     const context = document.createElement('span'); context.className = 'collection-context';
-    context.textContent = node.count + ' prompt';
+    context.textContent = node.path === RULES ? 'Bộ khóa và hình thể' : node.count + (inCategory(node.path, RULES) ? ' mục' : ' prompt');
     if (query && node.path.includes('/')) context.textContent += ' · ' + node.path.split('/').slice(0, -1).join(' › ');
     button.append(top, name, context); button.addEventListener('click', () => chooseFolder(node.path));
     card.append(button);

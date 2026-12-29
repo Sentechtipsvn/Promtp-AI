@@ -205,3 +205,28 @@ footer { margin: auto 8px 0; padding-top: 8px; display: flex; justify-content: s
 .refresh.on { color: #F3D27A; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; }.brand { color: var(--mute); }.fav { opacity: 1; } }
 @media (max-width: 360px) { .app { padding-left: calc(14px + var(--safe-l)); padding-right: calc(14px + var(--safe-r)); }.search-row { gap: 8px; }.field { padding: 0 10px; }.field input { font-size: 16px; } }
+
+/* Quy ước */
+#ruleHub { margin: 6px 6px 0; }
+#bodyOpen, #ruleGroup, .rule-panel input, .rule-panel textarea {
+  display: block; width: 100%; min-width: 0; padding: 12px;
+  border: 1px solid var(--line); border-radius: 14px; color: var(--ink);
+  background: #505150; font: inherit; font-size: 16px;
+}
+#bodyOpen { text-align: left; background: #384e46; color: #e3f8ec; margin: 14px 0 10px; }
+#bodyOpen span { display: block; margin-top: 5px; font-size: 13px; line-height: 1.4; }
+#ruleHub p, .rule-panel p { font-size: 13px; line-height: 1.5; color: #ededeb; margin: 9px 0; }
+.rule-panel { max-height: 92dvh; }
+.rule-panel textarea, .rule-panel input { margin-top: 6px; line-height: 1.45; }
+.rule-panel textarea { resize: vertical; }
+.rule-panel label { display:block; font-size: 13px; min-width: 0; }
+.rule-panel details { margin-top: 12px; font-size: 14px; }
+.rule-panel summary { padding: 8px 0; }
+#bodyResult { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rule-buttons { display: flex; gap: 10px; margin: 14px 0; }
+.rule-buttons .x, .rule-buttons .go { flex: 1; min-height: 46px; margin: 0; line-height: 1.35; }
+.rule-buttons .go { background: #345345; }
+.rule-buttons :disabled, .rule-buttons a:not([href]) { opacity: .5; pointer-events: none; }
+.sizes { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; }
+.sizes label { grid-column: span 2; }
+.sizes label:nth-child(-n+2) { grid-column: span 3; }
