@@ -1,0 +1,2 @@
+/style=anime
+Phong cách anime.

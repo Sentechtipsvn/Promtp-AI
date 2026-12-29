@@ -1,0 +1,2 @@
+/denoise
+Giảm nhiễu hình ảnh.

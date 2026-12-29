@@ -1,0 +1,2 @@
+/skintexture=keep
+Giữ kết cấu da thật.

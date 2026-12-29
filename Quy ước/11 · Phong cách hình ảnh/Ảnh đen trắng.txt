@@ -1,0 +1,2 @@
+/style=blackwhite
+Ảnh đen trắng.

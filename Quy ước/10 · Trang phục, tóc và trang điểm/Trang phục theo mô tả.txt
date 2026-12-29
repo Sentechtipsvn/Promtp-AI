@@ -1,0 +1,2 @@
+/outfit=custom
+Trang phục theo mô tả.

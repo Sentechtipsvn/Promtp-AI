@@ -1,0 +1,2 @@
+/upscale=4x
+Phóng to ảnh 4 lần.

@@ -1,0 +1,2 @@
+/removepeople
+Xóa người phụ được chỉ định.

@@ -1,0 +1,2 @@
+/deblur
+Giảm nhòe, phục hồi chi tiết.

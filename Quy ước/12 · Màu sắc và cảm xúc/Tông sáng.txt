@@ -1,0 +1,2 @@
+/tone=bright
+Tông sáng.

@@ -1,0 +1,2 @@
+/fixfingers
+Sửa số lượng, hình dạng ngón.

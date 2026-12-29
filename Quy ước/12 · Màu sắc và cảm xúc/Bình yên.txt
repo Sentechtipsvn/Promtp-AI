@@ -1,0 +1,2 @@
+/mood=calm
+Bình yên.

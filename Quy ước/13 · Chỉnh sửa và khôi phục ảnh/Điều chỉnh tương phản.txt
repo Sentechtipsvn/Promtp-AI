@@ -1,0 +1,2 @@
+/contrast=auto
+Điều chỉnh tương phản.

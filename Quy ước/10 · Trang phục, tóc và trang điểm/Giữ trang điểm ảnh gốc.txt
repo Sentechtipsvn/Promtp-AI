@@ -1,0 +1,2 @@
+/makeup=original
+Giữ trang điểm ảnh gốc.

@@ -1,0 +1,2 @@
+/fixperspective
+Chỉnh phối cảnh.

@@ -1,0 +1,2 @@
+/outfit=casual
+Trang phục thường ngày.

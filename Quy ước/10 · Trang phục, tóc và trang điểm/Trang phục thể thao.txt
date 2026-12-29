@@ -1,0 +1,2 @@
+/outfit=sport
+Trang phục thể thao.

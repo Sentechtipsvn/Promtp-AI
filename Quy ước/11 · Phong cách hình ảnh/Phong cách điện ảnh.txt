@@ -1,0 +1,2 @@
+/style=cinematic
+Phong cách điện ảnh.

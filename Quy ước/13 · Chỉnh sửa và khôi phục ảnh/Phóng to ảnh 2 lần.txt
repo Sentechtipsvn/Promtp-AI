@@ -1,0 +1,2 @@
+/upscale=2x
+Phóng to ảnh 2 lần.

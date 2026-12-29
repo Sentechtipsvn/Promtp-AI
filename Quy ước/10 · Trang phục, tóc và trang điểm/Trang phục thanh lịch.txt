@@ -1,0 +1,2 @@
+/outfit=elegant
+Trang phục thanh lịch.

@@ -1,0 +1,2 @@
+/fixlighting
+Sửa ánh sáng bất hợp lý.

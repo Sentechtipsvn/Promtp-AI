@@ -1,0 +1,2 @@
+/outfit=formal
+Trang phục trang trọng.

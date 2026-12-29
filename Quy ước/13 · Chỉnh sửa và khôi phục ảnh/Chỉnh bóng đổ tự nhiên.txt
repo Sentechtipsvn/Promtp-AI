@@ -1,0 +1,2 @@
+/fixshadow
+Chỉnh bóng đổ tự nhiên.

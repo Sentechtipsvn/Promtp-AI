@@ -1,0 +1,2 @@
+/outfit=original
+Giữ trang phục gốc.

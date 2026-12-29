@@ -1,0 +1,2 @@
+/removeobject
+Xóa vật thể được mô tả.

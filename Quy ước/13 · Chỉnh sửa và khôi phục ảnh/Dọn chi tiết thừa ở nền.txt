@@ -1,0 +1,2 @@
+/cleanbackground
+Dọn chi tiết thừa ở nền.

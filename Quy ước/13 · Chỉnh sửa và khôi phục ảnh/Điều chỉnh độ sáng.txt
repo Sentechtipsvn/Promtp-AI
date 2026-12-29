@@ -1,0 +1,2 @@
+/exposure=auto
+Điều chỉnh độ sáng.

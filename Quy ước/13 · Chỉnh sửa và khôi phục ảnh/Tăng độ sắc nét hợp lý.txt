@@ -1,0 +1,2 @@
+/sharpen
+Tăng độ sắc nét hợp lý.

@@ -1,0 +1,2 @@
+/whitebalance=auto
+Cân bằng trắng.

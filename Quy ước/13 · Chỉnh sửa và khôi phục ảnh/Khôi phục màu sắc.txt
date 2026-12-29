@@ -1,0 +1,2 @@
+/colorrestore
+Khôi phục màu sắc.
