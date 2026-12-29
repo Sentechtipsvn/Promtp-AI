@@ -1,0 +1,2 @@
+/gesture=holding
+Cầm vật thể được mô tả.

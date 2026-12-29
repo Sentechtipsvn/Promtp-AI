@@ -1,0 +1,2 @@
+/pose=handsinpocket
+Hai tay trong túi.

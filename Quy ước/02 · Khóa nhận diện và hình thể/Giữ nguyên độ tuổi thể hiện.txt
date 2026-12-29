@@ -1,0 +1,2 @@
+/agelock
+Giữ nguyên độ tuổi thể hiện.

@@ -1,0 +1,2 @@
+/pose=1>2
+Chuyển tư thế ảnh 1 sang 2. Giữ nhận diện nhân vật ảnh 2 và tôn trọng các khóa đang bật.

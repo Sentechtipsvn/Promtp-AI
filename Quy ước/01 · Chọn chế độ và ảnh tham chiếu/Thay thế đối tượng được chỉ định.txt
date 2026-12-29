@@ -1,0 +1,2 @@
+/replace
+Thay thế đối tượng được chỉ định.

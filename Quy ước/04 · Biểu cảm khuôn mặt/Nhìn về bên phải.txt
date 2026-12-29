@@ -1,0 +1,2 @@
+/gaze=right
+Nhìn về bên phải.

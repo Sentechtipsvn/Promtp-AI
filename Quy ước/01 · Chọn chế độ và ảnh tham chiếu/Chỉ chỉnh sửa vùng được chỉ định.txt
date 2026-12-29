@@ -1,0 +1,2 @@
+/inpaint
+Chỉ chỉnh sửa vùng được chỉ định.

@@ -1,0 +1,2 @@
+/remix
+Phối hợp nhiều ảnh tham chiếu.

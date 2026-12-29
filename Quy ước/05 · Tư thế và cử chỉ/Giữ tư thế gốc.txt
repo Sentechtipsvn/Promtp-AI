@@ -1,0 +1,2 @@
+/pose=original
+Giữ tư thế gốc.

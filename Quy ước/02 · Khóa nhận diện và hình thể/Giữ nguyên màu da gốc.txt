@@ -1,0 +1,2 @@
+/skinlock
+Giữ nguyên màu da gốc.

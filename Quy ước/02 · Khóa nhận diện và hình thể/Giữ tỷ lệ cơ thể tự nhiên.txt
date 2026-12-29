@@ -1,0 +1,2 @@
+/proportionlock
+Giữ tỷ lệ cơ thể tự nhiên.

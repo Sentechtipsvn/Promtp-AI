@@ -1,0 +1,2 @@
+/gesture=none
+Không tạo cử chỉ đặc biệt.

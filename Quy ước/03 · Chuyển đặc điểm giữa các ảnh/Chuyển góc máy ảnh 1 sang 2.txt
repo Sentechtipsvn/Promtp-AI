@@ -1,0 +1,2 @@
+/angle=1>2
+Chuyển góc máy ảnh 1 sang 2. Giữ nhận diện nhân vật ảnh 2 và tôn trọng các khóa đang bật.

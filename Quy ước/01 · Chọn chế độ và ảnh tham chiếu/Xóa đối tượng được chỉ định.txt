@@ -1,0 +1,2 @@
+/remove
+Xóa đối tượng được chỉ định.

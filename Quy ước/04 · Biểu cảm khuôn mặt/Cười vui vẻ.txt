@@ -1,0 +1,2 @@
+/expr=laugh
+Cười vui vẻ.

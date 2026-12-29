@@ -1,0 +1,2 @@
+/pose=standing
+Đứng.

@@ -1,0 +1,2 @@
+/ref2=base
+Ảnh 2 là ảnh cần chỉnh sửa.

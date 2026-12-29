@@ -1,0 +1,2 @@
+/preserve=all
+Bảo toàn đặc điểm nhân vật gốc.

@@ -1,0 +1,2 @@
+/outpaint
+Tạo thêm nội dung ngoài ảnh gốc.

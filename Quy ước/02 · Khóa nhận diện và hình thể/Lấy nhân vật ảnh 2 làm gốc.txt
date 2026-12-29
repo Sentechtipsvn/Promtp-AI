@@ -1,0 +1,2 @@
+/identity=2
+Lấy nhân vật ảnh 2 làm gốc.

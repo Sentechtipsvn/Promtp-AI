@@ -1,0 +1,2 @@
+/transfer
+Chuyển đặc điểm giữa các ảnh.

@@ -1,0 +1,2 @@
+/new
+Tạo ảnh mới từ mô tả.

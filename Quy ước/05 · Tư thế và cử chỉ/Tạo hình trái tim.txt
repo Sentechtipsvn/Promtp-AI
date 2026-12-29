@@ -1,0 +1,2 @@
+/gesture=heart
+Tạo hình trái tim.

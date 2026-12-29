@@ -1,0 +1,2 @@
+/bodylock
+Giữ nguyên hình thể gốc.

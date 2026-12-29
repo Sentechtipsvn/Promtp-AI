@@ -1,0 +1,2 @@
+/composition=1>2
+Chuyển cách sắp xếp chủ thể từ ảnh 1 sang ảnh 2. Giữ nhận diện nhân vật ảnh 2 và tôn trọng các khóa đang bật.

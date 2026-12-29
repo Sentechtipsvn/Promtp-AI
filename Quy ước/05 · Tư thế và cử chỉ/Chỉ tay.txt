@@ -1,0 +1,2 @@
+/gesture=point
+Chỉ tay.

@@ -1,0 +1,2 @@
+/base=1
+Chọn ảnh 1 làm ảnh gốc.

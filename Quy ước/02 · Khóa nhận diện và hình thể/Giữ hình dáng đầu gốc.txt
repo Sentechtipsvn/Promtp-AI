@@ -1,0 +1,2 @@
+/headlock
+Giữ hình dáng đầu gốc.

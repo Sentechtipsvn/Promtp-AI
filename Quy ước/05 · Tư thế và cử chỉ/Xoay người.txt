@@ -1,0 +1,2 @@
+/pose=turning
+Xoay người.

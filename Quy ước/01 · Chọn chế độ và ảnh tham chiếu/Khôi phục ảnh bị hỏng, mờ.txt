@@ -1,0 +1,2 @@
+/restore
+Khôi phục ảnh bị hỏng, mờ.
