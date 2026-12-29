@@ -797,6 +797,25 @@ Phạm vi
 - Giữ khuôn mặt, kiểu tóc, màu da và độ tuổi thể hiện của nhân vật chính. Tư thế, trang phục, biểu cảm, góc máy và bối cảnh được chọn độc lập. Không tự đưa ghế, váy hay cảnh biển vào mẫu dáng.
 - Các mã là quy ước diễn giải thành lời. Chúng không bảo đảm sao chép chính xác cơ thể.
 
+## XXV. MẶC ĐỊNH CHO NHÂN VẬT HƯ CẤU CỦA SẾP — OCEAN 01
+
+- `/body=ocean01` khóa vóc dáng theo ảnh gốc ngồi trên đá dưới vòm biển. Áp dụng mặc định cho các bộ mới của nhân vật nữ Nhật Bản hư cấu 25 tuổi đã duyệt, trừ khi Sếp chỉ định mẫu khác. Chỉ đổi chuẩn lâu dài khi Sếp chốt lại. Giữ sen02 cho các yêu cầu gọi đích danh.
+- Neo dáng là IMG_3611(2).jpeg, trùng IMG_3611.jpeg, 736 × 1288 px. SHA-256 `69e1dacf23127b5a93eefe45d6142fbfa8a6bdb81b69e6a1043ff92c7df95fec`. Dùng ảnh gốc cho mỗi lần tạo để tránh sai lệch tích lũy. Mã nhận diện tệp không tự nạp ảnh.
+- Neo mặt là nhân vật hư cấu đã duyệt, có thể dùng chân dung Ocean Muse 03. Chỉ lấy nhận diện gương mặt, gồm nét mặt tròn nhẹ và nốt ruồi mờ ở thái dương trái của nhân vật khi nhìn thấy. Không lấy dáng, tóc hay trang phục từ ảnh mặt.
+
+### Tỷ lệ cần giữ
+
+Vai tròn xuôi nhẹ, bắp tay đầy vừa, cẳng tay thu về cổ tay. Thân trên đầy đặn, phần ngực cân đối với vai. Giữ độ đầy đùi, đường gối mềm và cẳng chân thu dần tới cổ chân. Giữ tương quan đầu, vai, thân và chân theo phối cảnh. Không làm gầy, siết eo, nới hông, tăng vòng ngực, kéo chân hoặc đổi cỡ đầu để vừa khuôn mặt.
+
+Chiều cao, cân nặng và ba vòng ngực – eo – mông đều chưa xác định. Ảnh ngồi thiếu mốc kích thước, chân đưa về phía máy, đai váy ở dưới ngực và vải phủ eo, hông. Không lấy đai váy làm đường eo hay dùng số đo minh họa từ sổ tay làm dữ liệu thật. Nếu cần lưu số, để trống đến khi có số liệu Sếp xác nhận.
+
+### Hai cách dùng
+
+1. Chỉ thay mặt trên ảnh gốc. Dùng ảnh 1 làm nền và vóc dáng, ảnh 2 chỉ làm neo mặt. Giữ đường tóc, góc đầu, hướng mắt, biểu cảm, da cơ thể, váy, dáng ngồi, tay chân, vòm đá, ánh sáng, tỷ lệ khung và bố cục ảnh 1. Khớp ánh sáng mặt với cổ. Không áp dụng khóa giữ mặt của ảnh nền.
+2. Bộ ảnh mới. Giữ cùng hai nguồn dáng và mặt. Chỉ đổi tư thế, cảnh, trang phục, góc máy theo kịch bản. Không bắt buộc lặp lại váy trắng hay vòm đá. Khi đổi tư thế, giữ tỷ lệ hình thể thay vì chép khoảng cách trên ảnh ngồi.
+
+Nếu thiếu neo, tìm lại đúng tệp hoặc hỏi Sếp khi cần khớp chính xác. Không dùng khuôn mặt người trong ảnh dáng thay cho nhân vật. Kiểm tra khuôn mặt, cổ, vai, bắp tay, đùi, khớp gối, bàn tay và bàn chân nhìn thấy trước khi duyệt. Đây là quy ước viết prompt, không phải cơ chế tự động của mô hình.
+
 KẾT THÚC SEN IMAGE COMMANDS v1.1
 © Sentechtipsvn
 
