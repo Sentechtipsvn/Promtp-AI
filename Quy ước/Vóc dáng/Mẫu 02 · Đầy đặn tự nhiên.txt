@@ -1,0 +1,5 @@
+Áp dụng vóc dáng mẫu 02 cho nhân vật trưởng thành. Dáng người trưởng thành đầy đặn, cân đối. Vai xuôi nhẹ, đường vai tròn mềm, bắp tay có độ đầy tự nhiên. Phần ngực đầy vừa với khung vai, thân trên chuyển mềm xuống eo. Eo thắt nhẹ, bụng dưới có độ mềm tự nhiên. Hông tròn, đùi đầy, đầu gối cân đối, bắp chân thu dần về cổ chân. Giữ tỷ lệ tự nhiên giữa đầu, thân và chân. Không siết eo, phóng đại đường cong, kéo dài chân hay làm thon tay đùi.
+
+Nếu chỉnh ảnh, tôi cho phép thay riêng vóc dáng theo mô tả này. Giữ nguyên khuôn mặt, độ tuổi thể hiện, màu da, kiểu tóc và các chi tiết khác ngoài yêu cầu. Điều chỉnh nếp vải theo dáng người và tư thế thực tế.
+
+/body=sen02

@@ -1,0 +1,3 @@
+Chỉ chuyển vóc dáng và tỷ lệ cơ thể từ ảnh 1 sang nhân vật chính trong ảnh 2. Tôi cho phép thay riêng khóa vóc dáng cho lần chuyển này. Giữ khuôn mặt, độ tuổi thể hiện, màu da, tóc, biểu cảm, tư thế, trang phục, góc chụp và nền của ảnh 2. Để vải rủ tự nhiên theo dáng mới. Nếu thiếu một trong hai ảnh, hãy yêu cầu bổ sung.
+
+/transfer /ref1=source /ref2=subject /body=1>2 /bodylock=1 /facelock /hairlock /skinlock /agelock /proportionlock /onlyrequested

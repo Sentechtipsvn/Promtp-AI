@@ -1,0 +1,5 @@
+Dùng ảnh 2 làm nhân vật chính. Giữ khuôn mặt, tuổi thể hiện, màu da, tóc búi mái thưa, ánh nhìn, góc máy và nền trong nhà cạnh cửa sổ của ảnh 2. Tôi cho phép thay riêng khóa vóc dáng để lấy dáng và tỷ lệ cơ thể ảnh 1 làm chuẩn. Chuyển cả váy trắng cổ yếm rủ dài và tư thế ngồi từ ảnh 1. Giữ vai tròn mềm, tay và đùi đầy tự nhiên, eo thắt nhẹ. Không sao chép khuôn mặt, tóc hay cảnh biển từ ảnh 1.
+
+Mở rộng khung dọc đủ thấy toàn thân. Ngồi trên ghế thấp màu kem, tay chống nhẹ lên ghế, hai chân khép nghiêng về trái khung hình. Giữ bàn tay, bàn chân và điểm tựa tự nhiên. Ánh sáng cửa sổ dịu, ảnh chân thực, chi tiết cao, tỷ lệ mục tiêu 9:16.
+
+/transfer /ref1=source /ref2=subject /body=1>2 /bodylock=1 /facelock /hairlock /skinlock /agelock /proportionlock /outfit=1>2 /pose=1>2 /angle=original /style=photoreal /quality=max /ratio=9:16
