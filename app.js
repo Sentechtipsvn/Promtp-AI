@@ -72,6 +72,9 @@ function showUpdateNotice(force = false) {
 function installCatalog(next) {
   catalog = next;
   items = next.prompts.map(item => ({ ...item, search: normalize(item.title + ' ' + item.category + ' ' + item.text) }));
+  // Giữ nguyên thứ tự trong từng nhóm và không thay đổi danh mục đã lưu.
+  const isRule = item => inCategory(item.category, 'Quy ước');
+  items = [...items.filter(isRule), ...items.filter(item => !isRule(item))];
   folderTree = buildCategoryTree(items);
   if (category && !items.some(item => inCategory(item.category, category))) { category = ''; pageNumber = 1; }
   if ($('categories').open) renderFolders();

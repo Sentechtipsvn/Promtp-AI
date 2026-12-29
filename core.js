@@ -38,8 +38,12 @@ export function buildCategoryTree(items) {
     }
   }
   const collator = new Intl.Collator('vi', { numeric: true, sensitivity: 'base' });
+  function priority(path) {
+    if (path === 'Quy ước') return 0;
+    return path === 'Chung' ? 1 : 2;
+  }
   function ordered(nodes) {
-    return [...nodes.values()].sort((a, b) => Number(a.path !== 'Chung') - Number(b.path !== 'Chung') || collator.compare(a.label, b.label) || a.path.localeCompare(b.path))
+    return [...nodes.values()].sort((a, b) => priority(a.path) - priority(b.path) || collator.compare(a.label, b.label) || a.path.localeCompare(b.path))
       .map(node => ({ ...node, children: ordered(node.children) }));
   }
   return ordered(roots);
