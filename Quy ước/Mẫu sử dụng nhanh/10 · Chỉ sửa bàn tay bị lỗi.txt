@@ -1,0 +1,16 @@
+/edit
+/inpaint
+/fixhands
+/fixfingers
+/hands=correct
+/fingers=5
+/joints=natural
+/physics=realistic
+/keeporiginalarea
+/onlyrequested
+/senlock
+
+Vùng chỉnh sửa: [Mô tả bàn tay bị lỗi]
+
+Chỉ sửa bàn tay trong vùng được mô tả. Chỉnh ngón tay, khớp và điểm tiếp xúc cho đúng tư thế thực tế. Giữ nguyên toàn bộ ảnh gốc ngoài vùng sửa.
+Giữ nhận diện, mặt, tóc, vóc dáng, màu da, độ tuổi và tỷ lệ cơ thể của nhân vật chính. Giữ kết cấu da thật, giải phẫu tự nhiên và bàn tay đúng cấu trúc với năm ngón mỗi bàn. Không tráo mặt, làm đẹp quá mức, làm biến dạng hay nhân đôi bộ phận. Chỉ sửa những gì được yêu cầu và giữ hình ảnh nhất quán.

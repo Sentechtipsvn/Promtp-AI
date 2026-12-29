@@ -1,0 +1,2 @@
+/res=2048
+Mục tiêu chiều ảnh 2048 px.

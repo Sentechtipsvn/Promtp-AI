@@ -1,0 +1,2 @@
+/skin=real
+Da có kết cấu thật.

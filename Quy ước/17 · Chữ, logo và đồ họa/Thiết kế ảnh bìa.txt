@@ -1,0 +1,2 @@
+/layout=cover
+Thiết kế ảnh bìa.

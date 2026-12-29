@@ -1,0 +1,2 @@
+/expand=right
+Mở rộng bên phải.

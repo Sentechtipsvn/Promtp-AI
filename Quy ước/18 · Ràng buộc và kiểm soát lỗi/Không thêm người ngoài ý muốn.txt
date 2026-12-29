@@ -1,0 +1,2 @@
+/noextrapeople
+Không thêm người ngoài ý muốn.

@@ -1,0 +1,2 @@
+/joints=natural
+Khớp cơ thể tự nhiên.

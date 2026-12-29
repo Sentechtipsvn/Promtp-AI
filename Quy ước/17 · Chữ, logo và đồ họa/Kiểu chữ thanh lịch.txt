@@ -1,0 +1,2 @@
+/typography=elegant
+Kiểu chữ thanh lịch.

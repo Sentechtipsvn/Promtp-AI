@@ -1,0 +1,2 @@
+/noduplicate
+Tránh nhân đôi bộ phận.

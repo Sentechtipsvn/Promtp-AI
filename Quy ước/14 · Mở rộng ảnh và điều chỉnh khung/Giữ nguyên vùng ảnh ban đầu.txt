@@ -1,0 +1,2 @@
+/keepcropcontent
+Giữ nguyên vùng ảnh ban đầu.

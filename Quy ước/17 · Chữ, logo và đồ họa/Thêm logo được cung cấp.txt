@@ -1,0 +1,2 @@
+/logo=custom
+Thêm logo được cung cấp.

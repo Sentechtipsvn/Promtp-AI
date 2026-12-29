@@ -1,0 +1,17 @@
+/new
+/style=cinematic
+/frame=waist
+/angle=threequarter
+/lens=50mm
+/light=rim
+/tone=moody
+/mood=dramatic
+/dof=shallow
+/skin=real
+/quality=max
+/ratio=9:16
+
+Nhân vật: [Nhập mô tả]
+Bối cảnh: [Nhập mô tả]
+
+Tạo chân dung điện ảnh tới eo, góc ba phần tư, ống kính 50 mm, viền sáng quanh nhân vật. Dùng tông trầm, cảm xúc kịch tính, trường ảnh nông và da chân thực. Khung dọc 9:16, chất lượng cao nhất có thể.

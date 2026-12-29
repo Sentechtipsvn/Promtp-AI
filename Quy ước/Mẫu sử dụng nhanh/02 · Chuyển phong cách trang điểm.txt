@@ -1,0 +1,12 @@
+/transfer
+/ref1=style
+/ref2=subject
+/makeup=1>2
+/lighting=1>2
+/tone=warm
+/senlock
+/skintexture=keep
+/quality=high
+
+Dùng ảnh 1 làm mẫu trang điểm và ánh sáng cho nhân vật ảnh 2. Giữ kết cấu da thật, chọn tông ấm và chất lượng cao.
+Giữ nhận diện, mặt, tóc, vóc dáng, màu da, độ tuổi và tỷ lệ cơ thể của nhân vật chính. Giữ kết cấu da thật, giải phẫu tự nhiên và bàn tay đúng cấu trúc với năm ngón mỗi bàn. Không tráo mặt, làm đẹp quá mức, làm biến dạng hay nhân đôi bộ phận. Chỉ sửa những gì được yêu cầu và giữ hình ảnh nhất quán.

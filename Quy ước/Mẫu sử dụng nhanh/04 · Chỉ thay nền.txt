@@ -1,0 +1,13 @@
+/edit
+/replacebg
+/bg=custom
+/senlock
+/keepcamera
+/onlyrequested
+/light=natural
+/shadow=consistent
+
+Mô tả nền mới: [Nhập bối cảnh mong muốn]
+
+Chỉ thay nền theo mô tả. Giữ góc máy, dùng ánh sáng tự nhiên và bóng đổ nhất quán.
+Giữ nhận diện, mặt, tóc, vóc dáng, màu da, độ tuổi và tỷ lệ cơ thể của nhân vật chính. Giữ kết cấu da thật, giải phẫu tự nhiên và bàn tay đúng cấu trúc với năm ngón mỗi bàn. Không tráo mặt, làm đẹp quá mức, làm biến dạng hay nhân đôi bộ phận. Chỉ sửa những gì được yêu cầu và giữ hình ảnh nhất quán.

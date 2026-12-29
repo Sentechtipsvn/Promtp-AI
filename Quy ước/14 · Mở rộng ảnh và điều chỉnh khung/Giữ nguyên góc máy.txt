@@ -1,0 +1,2 @@
+/keepcamera
+Giữ nguyên góc máy.

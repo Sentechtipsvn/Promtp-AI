@@ -1,0 +1,2 @@
+/texture=real
+Chất liệu chân thực.

@@ -1,0 +1,2 @@
+/noextra
+Không tự thêm thành phần.

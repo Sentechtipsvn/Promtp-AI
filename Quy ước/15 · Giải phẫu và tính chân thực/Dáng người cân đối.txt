@@ -1,0 +1,2 @@
+/posture=balanced
+Dáng người cân đối.

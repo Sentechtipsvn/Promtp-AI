@@ -1,0 +1,2 @@
+/res=4096
+Mục tiêu chiều ảnh 4096 px.

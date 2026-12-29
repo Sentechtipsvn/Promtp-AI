@@ -1,0 +1,2 @@
+/quality=max
+Chất lượng cao nhất khả dụng.

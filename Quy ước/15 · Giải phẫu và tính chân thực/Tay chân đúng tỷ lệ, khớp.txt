@@ -1,0 +1,2 @@
+/limbs=correct
+Tay chân đúng tỷ lệ, khớp.

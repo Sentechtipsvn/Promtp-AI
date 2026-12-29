@@ -1,0 +1,2 @@
+/layout=banner
+Thiết kế banner.

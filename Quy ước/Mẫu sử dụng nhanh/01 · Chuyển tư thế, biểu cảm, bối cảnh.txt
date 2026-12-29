@@ -1,0 +1,14 @@
+/transfer
+/ref1=source
+/ref2=subject
+/pose=1>2
+/expression=1>2
+/angle=1>2
+/background=1>2
+/outfit=1>2
+/senlock
+/style=photoreal
+/quality=max
+
+Giữ nhân vật ảnh 2. Lấy tư thế, biểu cảm, góc máy, bối cảnh và trang phục từ ảnh 1. Tạo ảnh chân thực với chất lượng cao nhất có thể.
+Giữ nhận diện, mặt, tóc, vóc dáng, màu da, độ tuổi và tỷ lệ cơ thể của nhân vật chính. Giữ kết cấu da thật, giải phẫu tự nhiên và bàn tay đúng cấu trúc với năm ngón mỗi bàn. Không tráo mặt, làm đẹp quá mức, làm biến dạng hay nhân đôi bộ phận. Chỉ sửa những gì được yêu cầu và giữ hình ảnh nhất quán.

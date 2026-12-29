@@ -1,0 +1,11 @@
+/transfer
+/ref1=source
+/ref2=subject
+/expression=1>2
+/senlock
+/onlyrequested
+/skintexture=keep
+/style=photoreal
+
+Chỉ chuyển biểu cảm từ ảnh 1 sang nhân vật ảnh 2. Giữ cấu trúc khuôn mặt, kết cấu da thật và phong cách ảnh chân thực.
+Giữ nhận diện, mặt, tóc, vóc dáng, màu da, độ tuổi và tỷ lệ cơ thể của nhân vật chính. Giữ kết cấu da thật, giải phẫu tự nhiên và bàn tay đúng cấu trúc với năm ngón mỗi bàn. Không tráo mặt, làm đẹp quá mức, làm biến dạng hay nhân đôi bộ phận. Chỉ sửa những gì được yêu cầu và giữ hình ảnh nhất quán.

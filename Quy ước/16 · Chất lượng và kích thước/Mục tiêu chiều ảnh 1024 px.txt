@@ -1,0 +1,2 @@
+/res=1024
+Mục tiêu chiều ảnh 1024 px.

@@ -1,0 +1,2 @@
+/logo=remove
+Xóa logo được chỉ định.

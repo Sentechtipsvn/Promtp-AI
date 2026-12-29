@@ -1,0 +1,12 @@
+/transfer
+/ref1=source
+/ref2=subject
+/outfit=1>2
+/accessory=1>2
+/senlock
+/pose=original
+/angle=original
+/quality=high
+
+Chỉ chuyển trang phục và phụ kiện từ ảnh 1 sang nhân vật ảnh 2. Giữ tư thế và góc máy của ảnh 2. Ưu tiên chất lượng cao.
+Giữ nhận diện, mặt, tóc, vóc dáng, màu da, độ tuổi và tỷ lệ cơ thể của nhân vật chính. Giữ kết cấu da thật, giải phẫu tự nhiên và bàn tay đúng cấu trúc với năm ngón mỗi bàn. Không tráo mặt, làm đẹp quá mức, làm biến dạng hay nhân đôi bộ phận. Chỉ sửa những gì được yêu cầu và giữ hình ảnh nhất quán.

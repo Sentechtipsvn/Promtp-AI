@@ -1,0 +1,2 @@
+/keeporiginalarea
+Không chỉnh vùng ảnh gốc.

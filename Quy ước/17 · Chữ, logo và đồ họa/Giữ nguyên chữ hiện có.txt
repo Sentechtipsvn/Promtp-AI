@@ -1,0 +1,2 @@
+/text=preserve
+Giữ nguyên chữ hiện có.

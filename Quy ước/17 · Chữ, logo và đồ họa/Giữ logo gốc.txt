@@ -1,0 +1,2 @@
+/logo=preserve
+Giữ logo gốc.

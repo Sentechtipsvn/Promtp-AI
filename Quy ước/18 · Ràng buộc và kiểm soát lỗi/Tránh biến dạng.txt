@@ -1,0 +1,2 @@
+/nodistortion
+Tránh biến dạng.

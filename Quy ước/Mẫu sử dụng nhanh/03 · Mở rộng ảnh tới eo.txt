@@ -1,0 +1,14 @@
+/edit
+/expand
+/expand=waist
+/keepcamera
+/keeporiginalarea
+/continuebody
+/continueoutfit
+/continuebackground
+/senlock
+/anatomy=natural
+/quality=max
+
+Mở rộng ảnh đến eo, giữ góc máy và vùng ảnh gốc. Nối tiếp cơ thể, trang phục và bối cảnh tự nhiên, đồng nhất với phần đã có. Ưu tiên chất lượng cao nhất có thể.
+Giữ nhận diện, mặt, tóc, vóc dáng, màu da, độ tuổi và tỷ lệ cơ thể của nhân vật chính. Giữ kết cấu da thật, giải phẫu tự nhiên và bàn tay đúng cấu trúc với năm ngón mỗi bàn. Không tráo mặt, làm đẹp quá mức, làm biến dạng hay nhân đôi bộ phận. Chỉ sửa những gì được yêu cầu và giữ hình ảnh nhất quán.

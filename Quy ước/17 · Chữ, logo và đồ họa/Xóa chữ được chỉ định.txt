@@ -1,0 +1,2 @@
+/text=remove
+Xóa chữ được chỉ định.

@@ -1,0 +1,2 @@
+/consistency
+Đồng nhất nhân vật và bối cảnh.

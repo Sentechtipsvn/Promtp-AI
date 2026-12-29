@@ -1,0 +1,14 @@
+/restore
+/enhance
+/denoise
+/deblur
+/colorrestore
+/sharpen
+/skintexture=keep
+/facelock
+/hairlock
+/bodylock
+/onlyrequested
+/nooverprocess
+
+Phục hồi ảnh cũ bằng cách giảm nhiễu, giảm nhòe, phục hồi màu và tăng nét vừa phải. Giữ mặt, tóc, vóc dáng và kết cấu da. Chỉ sửa các lỗi cần thiết, tránh xử lý quá mức.

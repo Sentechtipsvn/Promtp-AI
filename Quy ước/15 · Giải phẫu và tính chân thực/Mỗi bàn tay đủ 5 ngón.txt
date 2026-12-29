@@ -1,0 +1,2 @@
+/fingers=5
+Mỗi bàn tay đủ 5 ngón.

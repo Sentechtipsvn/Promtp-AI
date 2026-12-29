@@ -1,0 +1,17 @@
+/new
+/style=photoreal
+/frame=portrait
+/angle=eyelevel
+/lens=85mm
+/light=soft
+/bokeh=soft
+/skin=real
+/anatomy=natural
+/quality=max
+/ratio=3:4
+
+Nhân vật: [Nhập mô tả]
+Trang phục: [Nhập mô tả]
+Bối cảnh: [Nhập mô tả]
+
+Tạo chân dung chân thực từ đầu đến vai, góc ngang mắt, ống kính 85 mm, ánh sáng dịu và hậu cảnh mờ mềm. Giữ kết cấu da thật và giải phẫu tự nhiên. Tỷ lệ 3:4, chất lượng cao nhất có thể.

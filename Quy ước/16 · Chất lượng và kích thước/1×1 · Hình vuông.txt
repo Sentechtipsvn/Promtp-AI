@@ -1,0 +1,2 @@
+/ratio=1:1
+Hình vuông, tỷ lệ 1:1.

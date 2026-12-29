@@ -1,0 +1,2 @@
+/nofakeblur
+Tránh xóa phông không tự nhiên.
